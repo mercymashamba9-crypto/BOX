@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Box Project</title>
+<style>
+  body {
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;fixed;
+    font-family: monospace;
+  }
+
+  .box {
+    width: 40%;
+    height: 60%;
+    background-color: #0f8888;
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 20px #09171d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+
+  .box:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #00ff00;
+  }
+</style>
+</head>
+<body>
+
+<div class="box" onclick="changeBox()">CLICK ME</div>
+
+<script>
+  function changeBox() {
+    const box = document.querySelector('.box');
+    const colors = ['#00ff00', '#0ff', '#ff0', '#0f0', '#0ff', '#0f0', '#0ff', '#0f0'];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    box.style.backgroundColor = randomColor;
+    box.style.boxShadow = `0 0 30px ${randomColor}`;
+    box.innerText = "BOX CLICKED!";
+  }
+</script>
+
+</body>
+</html>
